@@ -2,8 +2,8 @@ package mision06;
 
 /**
  * Programa de prueba de la misión 6.
- * @author Alumno
- * @version 1.0
+ * @author RhazarDev
+ * @version 1.0.1
  */
 public class Ejercicio6 {
     /**
@@ -12,8 +12,11 @@ public class Ejercicio6 {
      */
     public static void main(String[] args) {
         System.out.println("Misión 06: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+        Pocion pocion = new Pocion("Alpha", 3);
+        System.out.println(pocion.beber());
+        System.out.println(pocion.beber());
+        System.out.println(pocion.beber());
+        System.out.println(pocion.beber());
+        System.out.println(pocion);
     }
 }
