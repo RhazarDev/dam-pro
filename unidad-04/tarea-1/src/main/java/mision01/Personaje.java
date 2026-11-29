@@ -1,5 +1,7 @@
 package mision01;
 
+import java.util.Objects;
+
 /**
  * Representa un personaje del videojuego.
  * @author RhazarDev
@@ -76,14 +78,20 @@ public class Personaje {
         }
         Personaje personaje = (Personaje) object;
 
-        if (!this.nombre.equals(personaje.getNombre())
-                || this.nivel != personaje.getNivel()
-                    || this.vida != personaje.getVida()) {
+        if (!this.nombre.equals(personaje.getNombre())) {
             return false;
         }
 
         return true;
     }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre);
+    }
+
+
+
 
     // TODO: Implementa el constructor si corresponde.
     // TODO: Implementa los métodos de la misión.
