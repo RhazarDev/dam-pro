@@ -93,7 +93,5 @@ public class Personaje {
 
 
 
-    // TODO: Implementa el constructor si corresponde.
-    // TODO: Implementa los métodos de la misión.
-    // TODO: Sobrescribe toString(), equals() y hashCode().
+
 }

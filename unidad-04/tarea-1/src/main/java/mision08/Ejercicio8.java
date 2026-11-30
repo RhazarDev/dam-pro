@@ -2,8 +2,8 @@ package mision08;
 
 /**
  * Programa de prueba de la misión 8.
- * @author Alumno
- * @version 1.0
+ * @author RhazarDev
+ * @version 1.0.1
  */
 public class Ejercicio8 {
     /**
@@ -12,8 +12,12 @@ public class Ejercicio8 {
      */
     public static void main(String[] args) {
         System.out.println("Misión 08: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+
+        Cofre cofre = new Cofre("Alpha", 50);
+
+        cofre.abrir();
+        cofre.abrir();
+
+        System.out.println(cofre);
     }
 }
