@@ -2,8 +2,8 @@ package mision09;
 
 /**
  * Programa de prueba de la misión 9.
- * @author Alumno
- * @version 1.0
+ * @author RhazarDev
+ * @version 1.0.1
  */
 public class Ejercicio9 {
     /**
@@ -12,8 +12,10 @@ public class Ejercicio9 {
      */
     public static void main(String[] args) {
         System.out.println("Misión 09: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+        Montura montura = new Montura("Alpha", 60);
+
+        montura.viajar();
+        montura.viajar();
+        montura.viajar();
     }
 }
