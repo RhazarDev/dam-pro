@@ -12,6 +12,13 @@ public class Ejercicio7 {
      */
     public static void main(String[] args) {
         System.out.println("Misión 07: proyecto preparado");
+        Armadura armadura = new Armadura("Alpha", 80);
+        armadura.recibirGolpe();
+        armadura.recibirGolpe();
+        armadura.recibirGolpe();
+        armadura.recibirGolpe();
+        armadura.recibirGolpe();
 
+        System.out.println(armadura);
     }
 }

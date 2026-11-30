@@ -12,15 +12,23 @@ public class Pocion {
     private int dosis;
 
     /**
+     * Constructor por defecto
+     */
+    public Pocion() {
+        this.nombre = "test";
+    }
+
+    /**
      * Constructor de la clase
-     * @param nombre String con el nombre de la pocion
+     * @param sNombre String con el nombre de la pocion
      * @param dosis int con la dosis de la pocion en enteros
      */
-    public Pocion(String nombre, int dosis) {
-        if (nombre == null || nombre.isBlank()) {
+    public Pocion(String sNombre, int dosis) {
+
+        if (sNombre == null || sNombre.isBlank()) {
             throw new IllegalArgumentException("El nombre es nulo o esta en blanco");
         }
-        this.nombre = nombre.trim();
+        this.nombre = sNombre.trim();
         if (dosis < 1 || dosis > 5) {
             throw new IllegalArgumentException("dosis incorrecta");
         }
