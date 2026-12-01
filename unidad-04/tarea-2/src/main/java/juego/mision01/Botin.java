@@ -14,6 +14,7 @@ public final class Botin {
      * @param valoresBotin int[] con los valores a sumar
      * @param umbralRareza int con el umbral que deben superar los numeros
      * @return long con la suma de los numeros que superan el umbral
+     * @throws IllegalArgumentException cuando los valores son nulos
      */
     public static long sumarBotinDeElite(int[] valoresBotin, int umbralRareza) {
         if (valoresBotin == null) {
