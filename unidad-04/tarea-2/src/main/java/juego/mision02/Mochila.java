@@ -30,7 +30,7 @@ public final class Mochila {
                 contador++;
             }
         }
-        for (int i = 0; i < mochila.length; i++) {
+        for (int i = 0; i < mochila.length || contador < mochila.length; i++) {
             if (mochila[i] < 0) {
                 resultado[contador] = mochila[i];
                 contador++;
