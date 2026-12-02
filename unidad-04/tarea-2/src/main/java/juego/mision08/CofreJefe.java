@@ -2,6 +2,10 @@ package juego.mision08;
 
 import java.util.Objects;
 
+/**
+ * @author RhazarDev
+ * @version 1.0.1
+ */
 public class CofreJefe {
     private final String runa;
     private int recompensa;
