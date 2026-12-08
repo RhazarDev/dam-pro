@@ -1,19 +1,23 @@
 package ies.puerto.es.mision3;
 
+import java.util.Objects;
+import java.util.UUID;
 
+/**
+ * @author RhazarDev
+ * @version 1.0.1
+ */
 public final class PuertaSecreta {
     private final String id;
     private final String codigo;
     private boolean abierta;
 
     public PuertaSecreta() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        this(UUID.randomUUID().toString());
     }
 
     public PuertaSecreta(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, "0000", false);
     }
 
     public PuertaSecreta(String id, String codigo) {
@@ -21,18 +25,30 @@ public final class PuertaSecreta {
     }
 
     public PuertaSecreta(String id, String codigo, boolean abierta) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("El id no puede ser nulo o vacío");
+        }
+        this.id = id.trim();
+        if (codigo == null || codigo.length() != 4) {
+            throw new IllegalArgumentException("El código debe tener cuatro dígitos");
+        }
+        this.codigo = codigo;
+        this.abierta = abierta;
     }
 
     public boolean intentarAbrir(String intento) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (intento == null) {
+            throw new IllegalArgumentException("El intento no puede ser nulo");
+        }
+        if (!codigo.equals(intento)) {
+            return false;
+        }
+        abierta = true;
+        return true;
     }
 
     public void cerrar() {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        abierta = false;
     }
 
     public boolean estaAbierta() {
@@ -41,19 +57,20 @@ public final class PuertaSecreta {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        PuertaSecreta that = (PuertaSecreta) otro;
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return "PuertaSecreta | id=" + id + " | abierta=" + abierta;
     }
 }
