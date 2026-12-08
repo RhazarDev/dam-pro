@@ -1,33 +1,50 @@
 package ies.puerto.es.mision9;
 
+import java.util.Objects;
+import java.util.UUID;
 
+/**
+ * @author RhazarDev
+ * @version 1.0.1
+ */
 public final class MarcadorArcade {
     private final String id;
     private int puntos;
 
     public MarcadorArcade() {
-        // TODO: Generar un id y delegar en el constructor con id
-        throw new UnsupportedOperationException("Pendiente: Generar un id y delegar en el constructor con id");
+        this(UUID.randomUUID().toString());
     }
 
     public MarcadorArcade(String id) {
-        // TODO: Delegar en el constructor completo con los valores iniciales
-        throw new UnsupportedOperationException("Pendiente: Delegar en el constructor completo con los valores iniciales");
+        this(id, 0);
     }
 
     public MarcadorArcade(String id, int puntos) {
-        // TODO: Validar y asignar todos los campos
-        throw new UnsupportedOperationException("Pendiente: Validar y asignar todos los campos");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("El id no puede ser nulo o vacío");
+        }
+        this.id = id.trim();
+        if (puntos < 0) {
+            throw new IllegalArgumentException("Los puntos no pueden ser negativos");
+        }
+        this.puntos = puntos;
     }
 
     public static int calcularPremio(int gemas, int segundosRestantes) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (gemas < 0) {
+            throw new IllegalArgumentException("Las gemas no pueden ser negativas");
+        }
+        if (segundosRestantes < 0) {
+            throw new IllegalArgumentException("Los segundos restantes no pueden ser negativos");
+        }
+        return gemas * 10 + segundosRestantes * 2;
     }
 
     public void sumarPuntos(int cantidad) {
-        // TODO: Implementar esta operación
-        throw new UnsupportedOperationException("Pendiente: Implementar esta operación");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException("La cantidad no puede ser negativa");
+        }
+        puntos += cantidad;
     }
 
     public int getPuntos() {
@@ -36,19 +53,20 @@ public final class MarcadorArcade {
 
     @Override
     public boolean equals(Object otro) {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        MarcadorArcade that = (MarcadorArcade) otro;
+        return Objects.equals(id, that.id);
     }
 
     @Override
     public int hashCode() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
-        // TODO: Implementar el contrato del objeto
-        throw new UnsupportedOperationException("Pendiente: Implementar el contrato del objeto");
+        return "MarcadorArcade | id=" + id + " | puntos=" + puntos;
     }
 }
