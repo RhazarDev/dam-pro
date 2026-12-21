@@ -1,6 +1,13 @@
 package ies.puerto.es.mision1;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase kart
+ * @author RhazarDev
+ * @version 1.0.0
+ */
 public class Kart {
     private final String identificador;
     private String nombre;
@@ -8,61 +15,85 @@ public class Kart {
 
     // TODO: Implementar y documentar.
     public Kart() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.motor = new Motor();
+        this.nombre = "Kart básico";
     }
 
     // TODO: Implementar y documentar.
     public Kart(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.motor = new Motor();
+        this.nombre = "Kart básico";
     }
 
     // TODO: Implementar y documentar.
     public Kart(String identificador, String nombre, Motor motor) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        if (motor == null) {
+            throw new NullPointerException();
+        }
+        this.motor = motor;
+        this.nombre = "Kart básico";
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
     // TODO: Implementar y documentar.
     public Motor getMotor() {
-        throw new UnsupportedOperationException("TODO");
+        return motor;
     }
 
     // TODO: Implementar y documentar.
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
     }
 
     // TODO: Implementar y documentar.
     public void acelerar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        motor.acelerar(cantidad);
     }
 
     // TODO: Implementar y documentar.
     public void frenar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        motor.frenar(cantidad);
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Kart kart = (Kart) object;
+        return Objects.equals(identificador, kart.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Kart{" +
+                "identificador='" + identificador + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", motor=" + motor +
+                '}';
     }
 }
