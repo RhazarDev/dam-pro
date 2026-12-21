@@ -1,11 +1,16 @@
 package ies.puerto.es.reto5;
 
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Jugador {
+    private final String identificador;
+    private String nombre;
+    private Monedero monedero;
 
     // TODO: Implementar y documentar.
     public Jugador() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
     }
 
     // TODO: Implementar y documentar.
