@@ -12,6 +12,7 @@ public class Guerrero {
     // TODO: Implementar y documentar.
     public Guerrero() {
         this.identificador = UUID.randomUUID().toString();
+        this.nombre = "Guerrero";
         this.arma = new Arma();
     }
 
@@ -21,6 +22,7 @@ public class Guerrero {
             throw new IllegalArgumentException();
         }
         this.identificador = identificador;
+        this.nombre = "Guerrero";
         this.arma = new Arma();
     }
 
