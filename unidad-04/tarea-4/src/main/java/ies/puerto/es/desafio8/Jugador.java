@@ -1,50 +1,78 @@
 package ies.puerto.es.desafio8;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Jugador {
+    private final String identificador;
+    private int puntos;
 
     // TODO: Implementar y documentar.
     public Jugador() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.puntos = 0;
     }
 
     // TODO: Implementar y documentar.
     public Jugador(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.puntos = 0;
     }
 
     // TODO: Implementar y documentar.
     public Jugador(String identificador, int puntos) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+
+        if (puntos < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.puntos = puntos;
     }
 
-    // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
     public int getPuntos() {
-        throw new UnsupportedOperationException("TODO");
+        return puntos;
     }
 
     // TODO: Implementar y documentar.
     public void sumar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser positiva");
+        }
+        if (cantidad > Integer.MAX_VALUE - puntos) {
+            puntos = Integer.MAX_VALUE;
+            return;
+        }
+        puntos += cantidad;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Jugador jugador = (Jugador) object;
+        return puntos == jugador.puntos && Objects.equals(identificador, jugador.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador, puntos);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Jugador{" +
+                "identificador='" + identificador + '\'' +
+                ", puntos=" + puntos +
+                '}';
     }
 }

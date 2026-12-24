@@ -1,60 +1,102 @@
 package ies.puerto.es.desafio10;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Deposito {
-
+    private final String identificador;
+    private int capacidad;
+    private int combustible;
     // TODO: Implementar y documentar.
     public Deposito() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.capacidad = 10;
+        this.combustible = 10;
     }
 
     // TODO: Implementar y documentar.
     public Deposito(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.capacidad = 10;
+        this.combustible = 10;
     }
 
     // TODO: Implementar y documentar.
     public Deposito(String identificador, int capacidad, int combustible) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        if (capacidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.capacidad = capacidad;
+        if (combustible < 0 || combustible > capacidad) {
+            throw new IllegalArgumentException();
+        }
+        this.combustible = combustible;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public int getCapacidad() {
-        throw new UnsupportedOperationException("TODO");
+        return capacidad;
     }
 
     // TODO: Implementar y documentar.
     public int getCombustible() {
-        throw new UnsupportedOperationException("TODO");
+        return combustible;
     }
 
     // TODO: Implementar y documentar.
     public boolean consumir(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad > combustible) {
+            return false;
+        }
+        this.combustible = getCombustible() - cantidad;
+        return true;
     }
 
     // TODO: Implementar y documentar.
     public void recargar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.combustible = cantidad + combustible;
+        if (this.combustible > capacidad) {
+            this.combustible = getCapacidad();
+        }
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Deposito deposito = (Deposito) object;
+        return Objects.equals(identificador, deposito.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Deposito{" +
+                "identificador='" + identificador + '\'' +
+                ", capacidad=" + capacidad +
+                ", combustible=" + combustible +
+                '}';
     }
 }

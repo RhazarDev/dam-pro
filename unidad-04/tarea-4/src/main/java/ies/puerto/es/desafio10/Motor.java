@@ -1,55 +1,74 @@
 package ies.puerto.es.desafio10;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Motor {
+    private final String identificador;
+    private boolean encendido;
 
     // TODO: Implementar y documentar.
     public Motor() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.encendido = false;
     }
 
     // TODO: Implementar y documentar.
     public Motor(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.encendido = false;
     }
 
     // TODO: Implementar y documentar.
     public Motor(String identificador, boolean encendido) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.encendido = encendido;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public boolean getEncendido() {
-        throw new UnsupportedOperationException("TODO");
+        return encendido;
     }
 
     // TODO: Implementar y documentar.
     public void encender() {
-        throw new UnsupportedOperationException("TODO");
+        this.encendido = true;
     }
 
     // TODO: Implementar y documentar.
     public void apagar() {
-        throw new UnsupportedOperationException("TODO");
+        this.encendido = false;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Motor motor = (Motor) object;
+        return Objects.equals(identificador, motor.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Motor{" +
+                "identificador='" + identificador + '\'' +
+                ", encendido=" + encendido +
+                '}';
     }
 }
